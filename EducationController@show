@@ -1,0 +1,21 @@
+use App\Models\UserProgress;
+
+public function show($id)
+{
+    $education = Education::findOrFail($id);
+    
+    // Simpan progress user yang sudah login
+    if (Auth::check()) {
+        UserProgress::updateOrCreate(
+            [
+                'user_id' => Auth::id(),
+                'education_id' => $id
+            ],
+            [
+                'is_completed' => true
+            ]
+        );
+    }
+    
+    return view('education.show', compact('education'));
+}
